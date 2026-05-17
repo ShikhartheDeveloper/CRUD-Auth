@@ -11,6 +11,6 @@ const bookRouter = express.Router()
 bookRouter.post("/create/book",middles.protect,checkAuth("admin"),bookS.createBook)
 bookRouter.get("/get/book",middles.protect,checkAuth("admin","user"),bookS.getBookByName)
 bookRouter.delete("/delete/:id",bookS.deleteBookById)
-bookRouter.put("/update/:id")
+bookRouter.put("/update/:id",bookS.updateBook)
 
 export default bookRouter
