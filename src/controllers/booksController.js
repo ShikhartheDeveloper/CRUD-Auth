@@ -47,7 +47,7 @@ const getBookByName = async (req, res) => {
     })
 }
 
-const deleteBookById = async (req,res) => {
+const deleteBookById = async (req,res,next) => {
     try{
         const { id } = req.params
     if(!id){
@@ -68,14 +68,11 @@ const deleteBookById = async (req,res) => {
         deletedBook
     })
     }catch(err){
-        console.log(err)
-        return res.json({
-            message : "Failed to delete the book"
-        })
+        next(err)
     }
 }
 
-const updateBook = async(req,res) =>{
+const updateBook = async(req,res,next) =>{
     try{
         const { id } = req.params
         const {bookName, authorName, price} = req.body
@@ -101,10 +98,7 @@ const updateBook = async(req,res) =>{
             updateBook
         })
     }catch(err){
-        console.log(err)
-        return res.status(401).json({
-            message : "failed to update the book "
-        })
+        next(err)
     }
 }
 

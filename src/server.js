@@ -3,6 +3,7 @@ import dotenv from 'dotenv'
 import connectDb from './config/dbConfig.js'
 import router from './routes/authRoutes.js'
 import bookRouter from './routes/booksRoutes.js'
+import errorHandler from './middlewares/errorHandler.js'
 
 dotenv.config()
 connectDb()
@@ -17,11 +18,11 @@ app.use(express.json())
 app.use("/api/auth",router)
 app.use("/api",bookRouter)
 
+app.use(errorHandler)
 
 app.get("/",(req,res)=>{
-    res.send("Running the project")
+    res.send("Running")
 })
-
 
 
 app.listen(PORT, ()=>{
